@@ -7,6 +7,7 @@ A motion regarding change of domicile in Michigan
 * Rami Lorca
 
 ## Changelog:
+* 12/1/26  1.0.27 clarify estimated age question and add age limit to prevent mistaken entries
 * 11/16/26 1.0.26 relaunch e-mail filing after temporary outage
 * 10/12/26 1.0.25 fix bug that allowed partial PPO type change
 * 10/9/26  1.0.24 update Oakland instructions; update button labels for translation
