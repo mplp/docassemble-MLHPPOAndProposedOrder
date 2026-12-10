@@ -871,15 +871,34 @@ code: |
 ---
 code: |
   relationship_choices = list() 
-  relationship_choices.append({'live_together':word('We live together **or used to** live together'), 'help': word("This includes roommates, relatives, and any situation where you **ever** lived in the same home together.")})
+  relationship_choices.append({'live_together':'We live together **or used to** live together', 'help': "This includes roommates, relatives, and any situation where you **ever** lived in the same home together."})
   if parent_choice: 
-    relationship_choices.append({'parent':word('They are my parent and we live together (**or used to** live together)'), 'help': word("Check this box if the respondent is your parent and you **ever** lived together, even if it was long ago.")})
-  relationship_choices.append({'dating':word('We dated or are dating')}) 
-  relationship_choices.append({'have_child':word('We have a child together')})
+    relationship_choices.append({'parent':'They are my parent and we live together (**or used to** live together)', 'help': "Check this box if the respondent is your parent and you **ever** lived together, even if it was long ago."})
+  relationship_choices.append({'dating':'We dated or are dating'}) 
+  relationship_choices.append({'have_child':'We have a child together'})
   if married_choice:
-    relationship_choices.append({'married':word('I am married to them')})
+    relationship_choices.append({'married':'I am married to them'})
   if was_married_choice:
-    relationship_choices.append({'was_married':word('I was once married to them')})
+    relationship_choices.append({'was_married':'I was once married to them'})
+---
+language: es
+code: |
+  relationship_choices = list()
+  relationship_choices.append({
+    'live_together': 'Vivimos juntos **o vivíamos juntos**',
+    'help': 'Esto incluye compañeros de vivienda, familiares y cualquier situación en la que **alguna vez** vivimos en la misma vivienda.'
+  })
+  if parent_choice:
+    relationship_choices.append({
+      'parent': 'Es mi padre o madre y vivimos juntos (**o vivíamos juntos**)',
+      'help': 'Marque esta casilla si el demandado es su padre o madre y **alguna vez** vivieron juntos, aunque haya sido hace mucho tiempo.'
+    })
+  relationship_choices.append({'dating': 'Tuvimos o tenemos una relación de pareja'})
+  relationship_choices.append({'have_child': 'Tenemos un hijo en común'})
+  if married_choice:
+    relationship_choices.append({'married': 'Estoy casado/a con esa persona'})
+  if was_married_choice:
+    relationship_choices.append({'was_married': 'Estuve casado/a con esa persona'})
 ---
 code: |
   if other_parties_parents[i].shares_respondent_address:
@@ -4645,9 +4664,9 @@ question: |
 subquestion: |
   ## Review and Finalize Your Forms
 
-  Your forms are ready. View or download your forms below. Tap **✎ word("Review / Edit")** to fix any mistakes.
+  Your forms are ready. View or download your forms below. Tap **✎ Review / Edit** to fix any mistakes.
 
-  ${ action_button_html(url_action('review_full'), label='✎ word("Review / Edit")', color='info', size="md") }
+  ${ action_button_html(url_action('review_full'), label=('✎ Revisar / Editar' if get_language() == 'es' else '✎ Review / Edit'), color='info', size="md") }
 
   ${ al_user_bundle.download_list_html() }
 
@@ -4922,10 +4941,10 @@ subject: |
 content: |
   You should only use the **Resubmit** button if ${ ETC_submitted_county } County court staff told you to resubmit your forms. 
   
-  If you need to make edits, tap "✎ word("Review / Edit")" **before** you resubmit. 
+  If you need to make edits, tap "✎ Review / Edit" **before** you resubmit. 
 
   ${ action_button_html(url_action('resubmit_ETC'),
-                        label=':file-export: word("Resubmit forms now")',
+                        label=(':file-export: Reenviar formularios ahora' if get_language() == 'es' else ':file-export: Resubmit forms now'),
                         size='md',
                         color='warning') }
   
