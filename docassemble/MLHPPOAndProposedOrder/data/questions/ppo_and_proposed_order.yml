@@ -34,6 +34,15 @@ terms:
     definition: |
       "Obscene material" may include things like a pornographic image or video. You may want to talk to a lawyer if you're not sure what happened would be considered giving obscene material.
 ---
+language: es
+terms:
+  - phrases:
+      - demandado
+      - demandados
+      - demandado/a
+    definition: |
+      El Demandado es la persona de quien usted quiere protegerse.
+---
 sections:
   - signpost_intro: "Introduction"
   - review_petitioner_info: "Petitioner Information"
@@ -65,10 +74,14 @@ code: |
   MLH_court_forms = True
   MLH_time_min = 40
   MLH_time_max = 60
-  MLH_case_type_language = 'The two-letter case type code will be PP, PH, or PJ.'
   MLH_esign_supported = True
   survey_link_url_only = "https://www.surveymonkey.com/r/3BXDW9M"
-  MLH_form_type = "forms"
+---
+template: MLH_case_type_language
+content: The two-letter case type code will be PP, PH, or PJ.
+---
+template: MLH_form_type
+content: forms
 ---
 code: |
   if ppo_type == "domestic":
@@ -872,6 +885,25 @@ code: |
     relationship_choices.append({'married':'I am married to them'})
   if was_married_choice:
     relationship_choices.append({'was_married':'I was once married to them'})
+---
+language: es
+code: |
+  relationship_choices = list()
+  relationship_choices.append({
+    'live_together': 'Vivimos juntos **o vivíamos juntos**',
+    'help': 'Esto incluye compañeros de vivienda, familiares y cualquier situación en la que **alguna vez** vivimos en la misma vivienda.'
+  })
+  if parent_choice:
+    relationship_choices.append({
+      'parent': 'Es mi padre o madre y vivimos juntos (**o vivíamos juntos**)',
+      'help': 'Marque esta casilla si el demandado es su padre o madre y **alguna vez** vivieron juntos, aunque haya sido hace mucho tiempo.'
+    })
+  relationship_choices.append({'dating': 'Tuvimos o tenemos una relación de pareja'})
+  relationship_choices.append({'have_child': 'Tenemos un hijo en común'})
+  if married_choice:
+    relationship_choices.append({'married': 'Estoy casado/a con esa persona'})
+  if was_married_choice:
+    relationship_choices.append({'was_married': 'Estuve casado/a con esa persona'})
 ---
 code: |
   if other_parties_parents[i].shares_respondent_address:
@@ -4639,7 +4671,7 @@ subquestion: |
 
   Your forms are ready. View or download your forms below. Tap **✎ Review / Edit** to fix any mistakes.
 
-  ${ action_button_html(url_action('review_full'), label='✎ Review / Edit', color='info', size="md") }
+  ${ action_button_html(url_action('review_full'), label=('✎ Revisar / Editar' if get_language() == 'es' else '✎ Review / Edit'), color='info', size="md") }
 
   ${ al_user_bundle.download_list_html() }
 
@@ -4917,7 +4949,7 @@ content: |
   If you need to make edits, tap "✎ Review / Edit" **before** you resubmit. 
 
   ${ action_button_html(url_action('resubmit_ETC'),
-                        label=':file-export: Resubmit forms now',
+                        label=(':file-export: Reenviar formularios ahora' if get_language() == 'es' else ':file-export: Resubmit forms now'),
                         size='md',
                         color='warning') }
   
