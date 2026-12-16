@@ -2301,6 +2301,7 @@ code: |
   
   reset_exhibit_TOC = True
 ---
+need: must_live_in_michigan_validation_error
 id: petitioner or respondent living in michigan
 question: |
   Connection to Michigan
@@ -2316,7 +2317,12 @@ under: |
   ${ sign_in_message }
 validation code: |
   if not petitioner_lives_in_michigan and not respondent_lives_in_michigan:
-    validation_error("To use this tool, at least one of you must live in Michigan.", field='respondent_lives_in_michigan')
+    validation_error(must_live_in_michigan_validation_error, field="respondent_lives_in_michigan")
+---
+id: must_live_in_michigan_validation_error
+variable name: must_live_in_michigan_validation_error
+data: |
+  To use this tool, at least one of you must live in Michigan.
 ---
 template: Michigan_connection
 subject: |
