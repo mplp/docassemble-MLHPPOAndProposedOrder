@@ -385,6 +385,8 @@ code: |
   if exhibit_attachment.exhibits.has_exhibits:
     exhibit_attachment.exhibits.gather()
 
+  ETC_set # November 2026 reset ETC_county_status post temporarily turning it off for all counties but Wayne due to Outlook outage.
+  
   nav.set_section("review_get_forms_info")
   if ETC_county_status == "optional":
     ETC_optional_info
@@ -405,7 +407,7 @@ code: |
     else:
       if MLH_esign:
         signature_date
-       
+  
   if ETC_county_status == "not_allowed":
     MLH_outro_filing_information
     have_patience_download
@@ -1971,6 +1973,7 @@ question: |
   User age
 fields:
   - Enter your age: users[0].age
+    max: 130
     datatype: integer
     required: True
 ---
@@ -2236,10 +2239,11 @@ question: |
 subquestion: |
   % if hasattr(x, 'maximum_size'):
   The total size of all exhibits must be less than ${ humanize.naturalsize(x.maximum_size) }.
-  You can upload ${ humanize.naturalsize(x.maximum_size - x.size_in_bytes())} more.
+  You can upload ${ humanize.naturalsize(x.maximum_size - x.size_in_bytes())} more. Each file must be smaller than 15 MB.
   % endif
 
   ${ collapse_template(preferred_file_types) }
+  ${ collapse_template(audiovisual_evidence) }
 fields:
   - Document title: x[i].title
     maxlength: 60 # longer might break TOC
@@ -2345,12 +2349,18 @@ fields:
       variable: knows_respondents_birthdate
       is: True
     label above field: True
-  - Even if you do not know the Respondent's exact date of birth, you must provide your best guess of their age: other_parties[0].age
+  - How old do you think the Respondent is?: other_parties[0].age
+    max: 130
     datatype: integer
     show if:
       variable: knows_respondents_birthdate
       is: False
     label above field: True
+  - note: |
+      Give your best guess of their age in years, even if you're not sure.
+    show if:
+      variable: knows_respondents_birthdate
+      is: False 
 ---
 template: respondent_dob
 subject: |
@@ -4584,13 +4594,17 @@ subquestion: |
 continue button field: ex_parte_yes_screen
 ---
 code: |
-  if county_choice == "Wayne" or county_choice == "Oakland":
+  if county_choice in ["Wayne", "Oakland"]:
     ETC_county_status = "required"
-  elif county_choice == "Cass" or county_choice == "Gogebic" or county_choice == "Ionia" or county_choice == "Iosco" or county_choice == "Marquette" or county_choice == "Montcalm":
+  elif county_choice in ["Cass", "Gogebic", "Ionia", "Iosco", "Marquette", "Montcalm"]:
     ETC_county_status = "optional"
   else:
     ETC_county_status = "not_allowed"
-  ETC_status_check = True
+
+  if not defined("ETC_outage_warning"):
+    ETC_outage_warning = False # temporary response to Nov. 2026 issue
+    
+  ETC_set = True
 ---
 code: |
   if ETC_county_status == "optional" or ETC_county_status == "not_allowed":
@@ -4676,6 +4690,18 @@ subquestion: |
   ## Review and Finalize Your Forms
 
   Your forms are ready. View or download your forms below. Tap **✎ Review / Edit** to fix any mistakes.
+
+  % if county_choice == "Oakland" and ETC_outage_warning:
+  ## Oakland County Filing Information
+  
+  Between November 12 and November 16, we turned off email filing in this tool for Oakland County due to email issues caused by a Microsoft outage. You finished creating your PPO petition during the outage. 
+  
+  You may have already filed using MiFILE (a separate website). If you already filed with MiFILE, you don't need to file again.
+
+  If have not yet filed your PPO petition, tap the **I want to file now by e-mail** button below to file using this tool.
+  
+  If you're not sure whether you already filed, contact the Oakland County PPO office at 248-303-1534.
+  % endif
 
   ${ action_button_html(url_action('review_full'), label=('✎ Revisar / Editar' if get_language() == 'es' else '✎ Review / Edit'), color='info', size="md") }
 
@@ -5093,7 +5119,7 @@ objects:
   - instructions_ex_parte: ALDocument.using(title="Ex Parte Instructions", filename="Ex Parte Instructions", enabled=True)
   - oakland_county_instructions_ex_parte: ALDocument.using(title="Ex Parte Instructions", filename="Ex Parte Instructions", enabled=True)
   - instructions: ALDocument.using(filename="Instructions - Do not file this", title="Instructions", enabled=True, has_addendum=False)
-  - exhibit_attachment: ALExhibitDocument.using(title="Exhibits to Personal Protection Order", filename="Exhibits to Personal Protection Order", include_exhibit_cover_pages=False, add_page_numbers=True, maximum_size=25000000)
+  - exhibit_attachment: ALExhibitDocument.using(title="Exhibits to Personal Protection Order", filename="Exhibits to Personal Protection Order", include_exhibit_cover_pages=False, add_page_numbers=True, maximum_size=25000000, page_number_prefix="EX")
 ---
 code: |
   if county_choice == "Wayne":
