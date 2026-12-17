@@ -1,3 +1,7 @@
+---
+translations:
+  - ppo_translation_es.xlsx
+---
 include:
   - docassemble.AssemblyLine:assembly_line.yml
   - docassemble.mlhframework:mlh_interview_framework.yml
@@ -30,6 +34,15 @@ terms:
     definition: |
       "Obscene material" may include things like a pornographic image or video. You may want to talk to a lawyer if you're not sure what happened would be considered giving obscene material.
 ---
+language: es
+terms:
+  - phrases:
+      - demandado
+      - demandados
+      - demandado/a
+    definition: |
+      El Demandado es la persona de quien usted quiere protegerse.
+---
 sections:
   - signpost_intro: "Introduction"
   - review_petitioner_info: "Petitioner Information"
@@ -39,8 +52,21 @@ sections:
   - review_get_forms_info: "Get Your Forms"
   - review_full: "✎ <u>Review / Edit</u>"
 ---
+language: es
+sections:
+  - signpost_intro: "Inicio"
+  - review_petitioner_info: "Información del peticionario"
+  - review_respondent_info: "Información del demandado"
+  - review_abuse_history_info: "Antecedentes de abuso"
+  - review_what_you_want_in_ppo_info: "Que quiere incluir en la PPO"
+  - review_get_forms_info: "Obtenga sus formularios"
+  - review_full: "✎ <u>Revisar / Editar</u>"
+---
 code: |
   al_form_type = "other_form"
+---
+code: |
+  al_interview_languages = ["en", "es"] 
 ---
 id: interview config code block
 code: |
@@ -48,10 +74,14 @@ code: |
   MLH_court_forms = True
   MLH_time_min = 40
   MLH_time_max = 60
-  MLH_case_type_language = 'The two-letter case type code will be PP, PH, or PJ.'
   MLH_esign_supported = True
   survey_link_url_only = "https://www.surveymonkey.com/r/3BXDW9M"
-  MLH_form_type = "forms"
+---
+template: MLH_case_type_language
+content: The two-letter case type code will be PP, PH, or PJ.
+---
+template: MLH_form_type
+content: forms
 ---
 code: |
   if ppo_type == "domestic":
@@ -857,6 +887,25 @@ code: |
     relationship_choices.append({'married':'I am married to them'})
   if was_married_choice:
     relationship_choices.append({'was_married':'I was once married to them'})
+---
+language: es
+code: |
+  relationship_choices = list()
+  relationship_choices.append({
+    'live_together': 'Vivimos juntos **o vivíamos juntos**',
+    'help': 'Esto incluye compañeros de vivienda, familiares y cualquier situación en la que **alguna vez** vivimos en la misma vivienda.'
+  })
+  if parent_choice:
+    relationship_choices.append({
+      'parent': 'Es mi padre o madre y vivimos juntos (**o vivíamos juntos**)',
+      'help': 'Marque esta casilla si el demandado es su padre o madre y **alguna vez** vivieron juntos, aunque haya sido hace mucho tiempo.'
+    })
+  relationship_choices.append({'dating': 'Tuvimos o tenemos una relación de pareja'})
+  relationship_choices.append({'have_child': 'Tenemos un hijo en común'})
+  if married_choice:
+    relationship_choices.append({'married': 'Estoy casado/a con esa persona'})
+  if was_married_choice:
+    relationship_choices.append({'was_married': 'Estuve casado/a con esa persona'})
 ---
 code: |
   if other_parties_parents[i].shares_respondent_address:
@@ -2256,6 +2305,7 @@ code: |
   
   reset_exhibit_TOC = True
 ---
+need: must_live_in_michigan_validation_error
 id: petitioner or respondent living in michigan
 question: |
   Connection to Michigan
@@ -2271,7 +2321,12 @@ under: |
   ${ sign_in_message }
 validation code: |
   if not petitioner_lives_in_michigan and not respondent_lives_in_michigan:
-    validation_error("To use this tool, at least one of you must live in Michigan.", field='respondent_lives_in_michigan')
+    validation_error(must_live_in_michigan_validation_error, field="respondent_lives_in_michigan")
+---
+id: must_live_in_michigan_validation_error
+variable name: must_live_in_michigan_validation_error
+data: |
+  To use this tool, at least one of you must live in Michigan.
 ---
 template: Michigan_connection
 subject: |
@@ -4632,7 +4687,7 @@ continue button label: "I want to file now by e-mail"
 question: |
   Review your forms
 subquestion: |
-  <h2 class="h3">Review and Finalize Your Forms </h2>
+  ## Review and Finalize Your Forms
 
   Your forms are ready. View or download your forms below. Tap **✎ Review / Edit** to fix any mistakes.
 
@@ -4648,13 +4703,13 @@ subquestion: |
   If you're not sure whether you already filed, contact the Oakland County PPO office at 248-303-1534.
   % endif
 
-  ${ action_button_html(url_action('review_full'), label='✎ Review / Edit', color='info', size="md") }
+  ${ action_button_html(url_action('review_full'), label=('✎ Revisar / Editar' if get_language() == 'es' else '✎ Review / Edit'), color='info', size="md") }
 
   ${ al_user_bundle.download_list_html() }
 
   ${ collapse_template(email_to_self_option) }
 
-  <h2 class="h3">Ready to file?</h2>
+  ## Ready to file?
   % if ETC_county_status == "required":
   Tap the button below when you're ready to e-mail your forms to the court. 
   % else:
@@ -4906,14 +4961,14 @@ subquestion: |
 
   You can download your forms or email them to yourself. Any edits you make now will **not** be on the court's copy unless you resubmit your forms to the court.
 
-  <h2 class="h3">Download, e-mail, or resubmit your ${ MLH_form_type }</h2>
+  ## Download, e-mail, or resubmit your ${ MLH_form_type }
   ${ al_user_bundle.download_list_html() }
 
   ${ al_user_bundle.send_button_html(show_editable_checkbox=False) }
 
   ${ collapse_template(resubmit_option) } 
 
-  <h2 class="h3">Take our quick survey!</h2>
+  ##Take our quick survey!
   Answer below or [open the survey in a new tab](${ survey_link_url_only }).
   ${ survey_embed_script }
 ---
@@ -4926,7 +4981,7 @@ content: |
   If you need to make edits, tap "✎ Review / Edit" **before** you resubmit. 
 
   ${ action_button_html(url_action('resubmit_ETC'),
-                        label=':file-export: Resubmit forms now',
+                        label=(':file-export: Reenviar formularios ahora' if get_language() == 'es' else ':file-export: Resubmit forms now'),
                         size='md',
                         color='warning') }
   
@@ -4969,12 +5024,12 @@ subquestion: |
 
   Tap **${word(MLH_back_button_label)}** to try again. You can also download your forms below. 
 
-  <h2 class="h3">Download or e-mail your ${ MLH_form_type }</h2>
+  ## Download or e-mail your ${ MLH_form_type }
   ${ al_user_bundle.download_list_html() }
 
   ${ al_user_bundle.send_button_html(show_editable_checkbox=False) }
 
-  <h2 class="h3">Take our quick survey!</h2>
+  ## Take our quick survey!
   Answer below or [open the survey in a new tab](${ survey_link_url_only }).
   ${ survey_embed_script }
 ---
