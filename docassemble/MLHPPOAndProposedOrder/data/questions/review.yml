@@ -1456,7 +1456,7 @@ table: other_properties.table
 rows: other_properties
 columns:
   - Address: |
-      row_item.on_one_line() if defined('row_item.on_one_line()') else ''
+      row_item.on_one_line() if defined('row_item') else ''
 edit:
   - address
 confirm: True
