@@ -7,7 +7,6 @@ A motion regarding change of domicile in Michigan
 * Rami Lorca
 
 ## Changelog:
-* 12/18/26 1.0.29 Fix review screen bug
 * 12/7/26  1.0.28 Fix exhibit Bates number bug; add message about AV evidence in more places; add upload file size info
 * 12/1/26  1.0.27 clarify estimated age question and add age limit to prevent mistaken entries
 * 11/16/26 1.0.26 relaunch e-mail filing after temporary outage
