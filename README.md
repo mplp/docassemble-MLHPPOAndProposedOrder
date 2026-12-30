@@ -7,6 +7,7 @@ A motion regarding change of domicile in Michigan
 * Rami Lorca
 
 ## Changelog:
+* 12/30/26 1.0.31 Wayne County email issues
 * 12/29/26 1.0.30 attempt to provide escape from bug preventing going back
 * 12/18/26 1.0.29 Fix review screen bug
 * 12/7/26  1.0.28 Fix exhibit Bates number bug; add message about AV evidence in more places; add upload file size info

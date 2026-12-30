@@ -356,6 +356,9 @@ code: |
     exhibit_attachment.exhibits.gather()
 
   ETC_set # November 2026 reset ETC_county_status post temporarily turning it off for all counties but Wayne due to Outlook outage.
+
+  if county_choice == "Wayne":
+    ETC_county_status = "not_allowed"
   
   nav.set_section("review_get_forms_info")
   if ETC_county_status == "optional":
@@ -377,6 +380,9 @@ code: |
     else:
       if MLH_esign:
         signature_date
+
+  if county_choice in ["Wayne"]:
+    ETC_outage_warning_Wayne_Dec_2026
   
   if ETC_county_status == "not_allowed":
     MLH_outro_filing_information
@@ -425,6 +431,44 @@ code: |
 ---
 code: |
   other_parties.there_is_another = False
+---
+id: DownloadScreen
+event: MLH_download
+question: |
+  Get your ${ MLH_form_type }
+subquestion: |
+  You can **view**, **download**, or **e-mail** your ${ MLH_form_type } to yourself below. Tap the "✎ Review / Edit" button to fix any mistakes.
+
+  % if county_choice == "Wayne":
+  ## Wayne County Filing Information
+  
+  At this time, Wayne County is experiencing issues with e-mail submission. Usually, Wayne County requires filing by email using this tool. We have temporarily disabled email filing for Wayne County due to the email issues. 
+  
+  Wayne County is working on a backup filing method, and we will add information about it as soon as it is available.
+  % endif
+    
+  ## Download or e-mail your ${ MLH_form_type }
+
+  ${ action_button_html(url_action('review_full'), label='✎ Review / Edit', color='info') }
+  
+  ${ al_user_bundle.download_list_html() }
+
+  ${ al_user_bundle.send_button_html(show_editable_checkbox=False) }
+  
+  ${ sign_in_message }
+
+under: |
+  <h2 id="survey-title">Take our quick survey!</h2>
+  Answer below or [open the survey in a new tab](${ survey_link_url_only }).
+
+  <iframe class="surveyiframe" src="${survey_link_url_only}" aria-labelledby="survey-title"></iframe>
+progress: 100
+---
+id: outage warning wayne dec 2026
+question: E-mail filing is temporarily unavailable!
+subquestion: |
+  At this time, Wayne County is experiencing issues with e-mail submission. They are working on a backup filing method, and we will add information about it as soon as it is available.
+continue button field: ETC_outage_warning_Wayne_Dec_2026
 ---
 code: |
   if users[0].age_in_years() < 18:
