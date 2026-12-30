@@ -442,9 +442,16 @@ subquestion: |
   % if county_choice == "Wayne":
   ## Wayne County Filing Information
   
-  At this time, Wayne County is experiencing issues with e-mail submission. We have temporarily disabled email filing for Wayne County.   We will reenable e-mail filing once Wayne County tells us they are ready to receive e-mailed petitions again.
-  
+  At this time, Wayne County is experiencing issues with e-mail submission. We have temporarily disabled email filing for Wayne County. We will reenable e-mail filing once Wayne County tells us they are ready to receive e-mailed petitions again.
+
+  ### File paper forms in Wayne County
   If you are able to print the forms, you can file in person at Room 928 of the Coleman A. Young Municipal Center, Two Woodward Avenue, Detroit, MI 48226. Filing at the court is an option on 12/30/2026 until 4:00 p.m. The court is closed 12/31/2026 and 1/1/2027.  The court will reopen on Monday at 8:30 a.m., and will receive in person filings again at that time.
+
+  ### File electronically in another county
+  Another option may be to file your PPO petition electronically in a different county. You can file in another county if the respondent (the person you need protection from) is an adult. If the respondent is a minor, you have to file in the county where you live or where the respondent lives. 
+  
+  * Filing electronically in Oakland County: Use the Review / Edit link to set Oakland County as your filing county. Then you will be able to click a button to send your petition to Oakland County at the end of the tool. 
+  * Filing electronically in Macomb County: Use the Review / Edit link to set Macomb County as your filing county. Then you can file the forms on the [MiFILE](https://mifile.courts.michigan.gov/login?ReturnUrl=%2Fcases&TimeOut=False) website after you download them. Read How to [File Documents to Start a New Case in MiFILE](https://michiganlegalhelp.org/resources/mifile/how-file-documents-start-new-case-mifile) for more information.
   % endif
     
   ## Download or e-mail your ${ MLH_form_type }
@@ -469,7 +476,14 @@ question: E-mail filing is temporarily unavailable!
 subquestion: |
   At this time, Wayne County is experiencing issues with e-mail submission.
 
-  You can still complete your forms now. Once you are done, you can print your forms and file in person at Room 928 of the Coleman A. Young Municipal Center, Two Woodward Avenue, Detroit, MI 48226. Filing at the court is an option on 12/30/2026 until 4:00 p.m. The court is closed 12/31/2026 and 1/1/2027.  The court will reopen on Monday at 8:30 a.m., and will receive in person filings again at that time.
+  You can still complete your forms now. 
+  
+  Once you are done, you can print your forms and file in person at Room 928 of the Coleman A. Young Municipal Center, Two Woodward Avenue, Detroit, MI 48226. Filing at the court is an option on 12/30/2026 until 4:00 p.m. The court is closed 12/31/2026 and 1/1/2027.  The court will reopen on Monday at 8:30 a.m., and will receive in person filings again at that time.
+
+  Another option may be to file your PPO petition electronically in a different county. You can file in another county if the respondent (the person you need protection from) is an adult. If the respondent is a minor, you have to file in the county where you live or where the respondent lives. 
+  
+  * Filing electronically in Oakland County: Use the Review / Edit link to set Oakland County as your filing county. Then you will be able to click a button to send your petition to Oakland County at the end of the tool. 
+  * Filing electronically in Macomb County: Use the Review / Edit link to set Macomb County as your filing county. Then you can file the forms on the [MiFILE](https://mifile.courts.michigan.gov/login?ReturnUrl=%2Fcases&TimeOut=False) website after you download them. Read How to [File Documents to Start a New Case in MiFILE](https://michiganlegalhelp.org/resources/mifile/how-file-documents-start-new-case-mifile) for more information.
 
   We will reenable e-mail submission once Wayne County tells us they are ready to receive e-mailed petitions again.
 continue button field: ETC_outage_warning_Wayne_Dec_2026
