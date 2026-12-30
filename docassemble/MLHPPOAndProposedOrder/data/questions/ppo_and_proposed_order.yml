@@ -442,9 +442,9 @@ subquestion: |
   % if county_choice == "Wayne":
   ## Wayne County Filing Information
   
-  At this time, Wayne County is experiencing issues with e-mail submission. Usually, Wayne County requires filing by email using this tool. We have temporarily disabled email filing for Wayne County due to the email issues. 
+  At this time, Wayne County is experiencing issues with e-mail submission. We have temporarily disabled email filing for Wayne County.   We will reenable e-mail filing once Wayne County tells us they are ready to receive e-mailed petitions again.
   
-  Wayne County is working on a backup filing method, and we will add information about it as soon as it is available.
+  If you are able to print the forms, you can file in person at Room 928 of the Coleman A. Young Municipal Center, Two Woodward Avenue, Detroit, MI 48226. Filing at the court is an option on 12/30/2026 until 4:00 p.m. The court is closed 12/31/2026 and 1/1/2027.  The court will reopen on Monday at 8:30 a.m., and will receive in person filings again at that time.
   % endif
     
   ## Download or e-mail your ${ MLH_form_type }
@@ -467,7 +467,11 @@ progress: 100
 id: outage warning wayne dec 2026
 question: E-mail filing is temporarily unavailable!
 subquestion: |
-  At this time, Wayne County is experiencing issues with e-mail submission. They are working on a backup filing method, and we will add information about it as soon as it is available.
+  At this time, Wayne County is experiencing issues with e-mail submission.
+
+  You can still complete your forms now. Once you are done, you can print your forms and file in person at Room 928 of the Coleman A. Young Municipal Center, Two Woodward Avenue, Detroit, MI 48226. Filing at the court is an option on 12/30/2026 until 4:00 p.m. The court is closed 12/31/2026 and 1/1/2027.  The court will reopen on Monday at 8:30 a.m., and will receive in person filings again at that time.
+
+  We will reenable e-mail submission once Wayne County tells us they are ready to receive e-mailed petitions again.
 continue button field: ETC_outage_warning_Wayne_Dec_2026
 ---
 code: |
