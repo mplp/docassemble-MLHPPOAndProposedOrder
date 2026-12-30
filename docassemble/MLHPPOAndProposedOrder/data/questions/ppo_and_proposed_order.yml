@@ -4884,6 +4884,8 @@ subquestion: |
 
   Tap **${word(MLH_back_button_label)}** to return to the Submit page and try again. 
 
+  ${ collapse_template(resend_after_failure_option) } 
+
   Or tap **${word(MLH_continue_button_label)}** to download your forms.
 under: |
   It may **take a few minutes** to get to the next screen. You do not need to refresh.
@@ -4932,6 +4934,23 @@ content: |
   
   You (${ contact_email }) and the court will both get an e-mail with the resubmitted forms. It may **take a few minutes** to get the e-mail.
 ---
+template: resend_after_failure_option
+subject: |
+  Need to **resubmit** your forms to ${ county_choice } County Circuit Court?
+content: |
+  If possible, it's best to use the **${word(MLH_back_button_label)}** to go back and try again. If that option does not work for you, you can use the **Resubmit** button below to try again.
+  
+  If you need to make edits, tap "✎ Review / Edit" **before** you resubmit. 
+
+  ${ action_button_html(url_action('resubmit_ETC'),
+                        label=':file-export: Resubmit forms now',
+                        size='md',
+                        color='warning') }
+
+  **IMPORTANT: This page will not update.** It will still say your forms failed to send. Look for an email to confirm if the forms were sent successfully.
+  
+  You (${ contact_email }) and the court will both get an e-mail with the resent forms. It may **take a few minutes** to get the e-mail. Please check your spam folder as well. If you get the email, your forms were sent successfully. If you do not get an e-mail within one hour, the resend was not successful.
+---
 event: resubmit_ETC
 code: |
   signature_date = today()
@@ -4968,6 +4987,8 @@ subquestion: |
   **Your forms were NOT sent to the court.**
 
   Tap **${word(MLH_back_button_label)}** to try again. You can also download your forms below. 
+
+  ${ collapse_template(resend_after_failure_option) } 
 
   <h2 class="h3">Download or e-mail your ${ MLH_form_type }</h2>
   ${ al_user_bundle.download_list_html() }
