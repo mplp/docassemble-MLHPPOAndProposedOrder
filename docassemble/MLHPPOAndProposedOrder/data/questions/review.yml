@@ -1120,12 +1120,14 @@ columns:
 generic object: ALExhibitList
 table: exhibit_attachment.exhibits.rearrange_exhibits_table
 rows: exhibit_attachment.exhibits
+require gathered: False
+show incomplete: True
 allow reordering: True
 columns:
   - ${ al_exhibit_title_label }: |
       row_item.title
-  - ${ al_exhibit_preview_label }: |
-      row_item.pages.show(width="50%")
+  #- ${ al_exhibit_preview_label }: |
+  #    row_item.pages.show(width="50%")
   - ${ al_exhibit_total_pages_label }: |
       row_item.pages.num_pages()
 ---
